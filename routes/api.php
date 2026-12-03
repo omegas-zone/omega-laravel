@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\DistilleryController;
 use App\Http\Controllers\Api\GalleryController;
 use App\Http\Controllers\Api\HomeController;
 use App\Http\Controllers\Api\MusicController;
+use App\Http\Controllers\Api\ReleaseController;
 use App\Http\Controllers\Api\SocialController;
 use App\Http\Controllers\Api\TrackPlayController;
 use App\Http\Controllers\Api\VisitedCityController;
@@ -19,6 +20,7 @@ Route::get('/home', [HomeController::class, 'index']);
 Route::get('/social', [SocialController::class, 'index']);
 
 Route::get('/music', [MusicController::class, 'index']);
+Route::get('/releases', [ReleaseController::class, 'index']);
 Route::post('/tracks/{track}/play/start', [TrackPlayController::class, 'start']);
 Route::patch('/track-plays/{trackPlay}', [TrackPlayController::class, 'update']);
 

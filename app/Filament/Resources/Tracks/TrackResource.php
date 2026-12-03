@@ -50,6 +50,11 @@ class TrackResource extends Resource
                         ->preload()
                         ->required(),
 
+                    Select::make('release_id')
+                        ->relationship('release', 'title')
+                        ->searchable()
+                        ->preload(),
+
                     TextInput::make('title')
                         ->required()
                         ->live(onBlur: true)
@@ -128,6 +133,10 @@ class TrackResource extends Resource
                     }),
 
                 TextColumn::make('title')
+                    ->searchable(),
+
+                TextColumn::make('release.title')
+                    ->label('Release')
                     ->searchable(),
 
                 TextColumn::make('slug')

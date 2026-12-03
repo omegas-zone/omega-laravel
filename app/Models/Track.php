@@ -13,6 +13,7 @@ class Track extends Model
 {
     protected $fillable = [
         'section_id',
+        'release_id',
         'title',
         'slug',
         'artist',
@@ -30,6 +31,8 @@ class Track extends Model
 
     protected $appends = ['url'];
 
+    protected $hidden = ['release_id'];
+
     protected $casts = [
         'plays' => 'integer',
     ];
@@ -42,6 +45,11 @@ class Track extends Model
     public function section()
     {
         return $this->belongsTo(Section::class);
+    }
+
+    public function release(): BelongsTo
+    {
+        return $this->belongsTo(Release::class);
     }
 
     public function getUrlAttribute(): string
